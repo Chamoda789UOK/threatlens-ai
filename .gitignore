@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+node_modules/
+.next/
+.ipynb_checkpoints/
+datasets/raw/
+datasets/processed/
