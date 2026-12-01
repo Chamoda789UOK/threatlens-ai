@@ -1,0 +1,35 @@
+{"type": "id", "query": "T1078.004", "relevant": ["T1078.004"]}
+{"type": "id", "query": "T1213.006", "relevant": ["T1213.006"]}
+{"type": "id", "query": "T1110.001", "relevant": ["T1110.001"]}
+{"type": "id", "query": "T1574.006", "relevant": ["T1574.006"]}
+{"type": "id", "query": "T1071.003", "relevant": ["T1071.003"]}
+{"type": "id", "query": "T1087.003", "relevant": ["T1087.003"]}
+{"type": "id", "query": "T1003.007", "relevant": ["T1003.007"]}
+{"type": "id", "query": "T1547.014", "relevant": ["T1547.014"]}
+{"type": "id", "query": "T1127", "relevant": ["T1127"]}
+{"type": "id", "query": "T1588", "relevant": ["T1588"]}
+{"type": "id", "query": "CVE-2026-48282", "relevant": ["CVE-2026-48282"]}
+{"type": "id", "query": "CVE-2022-0543", "relevant": ["CVE-2022-0543"]}
+{"type": "id", "query": "CVE-2016-9079", "relevant": ["CVE-2016-9079"]}
+{"type": "id", "query": "CVE-2026-105134", "relevant": ["CVE-2026-105134"]}
+{"type": "id", "query": "CVE-2026-110936", "relevant": ["CVE-2026-110936"]}
+{"type": "group_software", "query": "malware and tools used by menuPass", "relevant": ["S0002", "S0006", "S0012", "S0013", "S0029", "S0039", "S0097", "S0106", "S0144", "S0152", "S0153", "S0154", "S0159", "S0160", "S0194", "S0262", "S0275", "S0357", "S0404", "S0552", "S0624", "S0626", "S0627", "S0628", "S1097"]}
+{"type": "group_software", "query": "malware and tools used by TA2541", "relevant": ["S0198", "S0283", "S0331", "S0379", "S0385", "S0434", "S0670", "S1086", "S1087"]}
+{"type": "group_software", "query": "malware and tools used by APT37", "relevant": ["S0154", "S0212", "S0213", "S0214", "S0215", "S0216", "S0217", "S0218", "S0219", "S0240", "S0247", "S0355", "S0657"]}
+{"type": "group_software", "query": "malware and tools used by Earth Lusca", "relevant": ["S0002", "S0057", "S0154", "S0160", "S0194", "S0359", "S0430", "S0590", "S0596"]}
+{"type": "group_software", "query": "malware and tools used by Elderwood", "relevant": ["S0012", "S0203", "S0204", "S0205", "S0206", "S0207", "S0208", "S0210", "S0211"]}
+{"type": "group_software", "query": "malware and tools used by HEXANE", "relevant": ["S0002", "S0097", "S0100", "S0104", "S0190", "S0363", "S0378", "S1014", "S1015", "S1019", "S1020", "S1021"]}
+{"type": "group_software", "query": "malware and tools used by APT39", "relevant": ["S0002", "S0005", "S0006", "S0029", "S0073", "S0095", "S0375", "S0454", "S0459", "S0488", "S0590"]}
+{"type": "group_software", "query": "malware and tools used by Play", "relevant": ["S0002", "S0029", "S0154", "S0359", "S0363", "S0521", "S0552", "S0645", "S1162"]}
+{"type": "group_software", "query": "malware and tools used by Ember Bear", "relevant": ["S0029", "S0174", "S0357", "S0488", "S0508", "S0521", "S0598", "S0689", "S1018", "S1040", "S1187"]}
+{"type": "group_software", "query": "malware and tools used by Akira", "relevant": ["S0002", "S0029", "S0349", "S0552", "S1040", "S1129", "S1191", "S1194"]}
+{"type": "vendor_cves", "query": "known exploited vulnerabilities in Ivanti Connect Secure", "relevant": ["CVE-2026-104935", "CVE-2026-111357", "CVE-2026-118527"]}
+{"type": "vendor_cves", "query": "known exploited vulnerabilities in Microsoft Word", "relevant": ["CVE-2006-2492", "CVE-2012-2539", "CVE-2014-1761", "CVE-2023-36761"]}
+{"type": "vendor_cves", "query": "known exploited vulnerabilities in Citrix NetScaler", "relevant": ["CVE-2025-7775", "CVE-2026-19490", "CVE-2026-3055", "CVE-2026-88771", "CVE-2026-88772", "CVE-2026-88779"]}
+{"type": "vendor_cves", "query": "known exploited vulnerabilities in SaltStack Salt", "relevant": ["CVE-2020-11651", "CVE-2020-11652", "CVE-2020-16846"]}
+{"type": "vendor_cves", "query": "known exploited vulnerabilities in SonicWall SonicOS", "relevant": ["CVE-2020-5135", "CVE-2024-40766", "CVE-2024-53704"]}
+{"type": "vendor_cves", "query": "known exploited vulnerabilities in Accellion FTA", "relevant": ["CVE-2021-27101", "CVE-2021-27102", "CVE-2021-27103", "CVE-2021-27104"]}
+{"type": "vendor_cves", "query": "known exploited vulnerabilities in Qualcomm Multiple Chipsets", "relevant": ["CVE-2021-1905", "CVE-2021-1906", "CVE-2022-22071", "CVE-2023-33063", "CVE-2023-33106", "CVE-2023-33107", "CVE-2024-43047", "CVE-2025-21479", "CVE-2025-21480", "CVE-2025-27038", "CVE-2026-21385"]}
+{"type": "vendor_cves", "query": "known exploited vulnerabilities in Atlassian Confluence Data Center and Server", "relevant": ["CVE-2023-22515", "CVE-2023-22518", "CVE-2023-22527"]}
+{"type": "vendor_cves", "query": "known exploited vulnerabilities in PHP Group PHP", "relevant": ["CVE-2024-4577", "CVE-2026-109618", "CVE-2026-109619"]}
+{"type": "vendor_cves", "query": "known exploited vulnerabilities in IBM Data Risk Manager", "relevant": ["CVE-2020-4427", "CVE-2020-4428", "CVE-2020-4430"]}
