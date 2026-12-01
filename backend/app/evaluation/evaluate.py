@@ -12,7 +12,8 @@ from dense_search import dense_search
 from hybrid_search import hybrid_search
 from rerank import rerank
 
-with open("datasets/evaluation/queries.jsonl", encoding="utf-8") as f:
+query_file = sys.argv[1] if len(sys.argv) > 1 else "datasets/evaluation/queries.jsonl"
+with open(query_file, encoding="utf-8") as f:
     queries = [json.loads(line) for line in f]
 
 methods = {
@@ -53,7 +54,7 @@ for name, run in methods.items():
 
 keys = ["p5", "p10", "r5", "r10", "mrr", "ndcg", "ms"]
 summary = {}
-for kind in ["all", "id", "group_software", "vendor_cves"]:
+for kind in ["all"] + sorted({q["type"] for q in queries}):
     print(kind)
     print("method".ljust(15) + "".join(k.rjust(8) for k in keys))
     for name in methods:
@@ -64,5 +65,5 @@ for kind in ["all", "id", "group_software", "vendor_cves"]:
         print(name.ljust(15) + line)
     print()
 
-with open("datasets/evaluation/results.json", "w", encoding="utf-8") as f:
+with open(Path(query_file).with_name(Path(query_file).stem + "_results.json"), "w", encoding="utf-8") as f:
     json.dump(summary, f, indent=2)
