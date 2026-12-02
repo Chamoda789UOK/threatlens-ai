@@ -46,3 +46,28 @@ class SearchResponse(BaseModel):
     total: int
     latency_ms: float
     results: list[SearchResult]
+    
+class CompareRequest(BaseModel):
+    query: str = Field(min_length=2, max_length=300)
+    top_k: int = Field(default=5, ge=1, le=10)
+    filters: SearchFilters = SearchFilters()
+
+    @field_validator("query")
+    @classmethod
+    def clean_query(cls, value):
+        value = " ".join(value.split())
+        if len(value) < 2:
+            raise ValueError("query is too short")
+        return value
+
+
+class CompareMethod(BaseModel):
+    name: str
+    latency_ms: float
+    results: list[SearchResult]
+
+
+class CompareResponse(BaseModel):
+    query: str
+    methods: list[CompareMethod]
+    appearances: dict[str, list[str]]

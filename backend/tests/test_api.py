@@ -111,3 +111,8 @@ def test_save_and_remove_record(client):
     assert any(item["external_id"] == "T1566" for item in client.get("/api/v1/search/saved").json())
     assert client.delete("/api/v1/search/saved/T1566").status_code == 204
     assert client.post("/api/v1/search/saved", json={"external_id": "NOPE"}).status_code == 404
+    
+def test_compare_returns_four_methods(client):
+    body = client.post("/api/v1/search/compare", json={"query": "phishing", "top_k": 3}).json()
+    assert [m["name"] for m in body["methods"]] == ["keyword", "semantic", "hybrid", "hybrid_rerank"]
+    assert all(len(m["results"]) <= 3 for m in body["methods"])
