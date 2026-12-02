@@ -3,7 +3,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api import dashboard, health, library, records, search
+from app.api import dashboard, graph, health, library, records, search
 from app.core.config import settings
 from app.retrieval.engine import SearchEngine
 
@@ -28,3 +28,4 @@ app.include_router(search.router, prefix="/api/v1")
 app.include_router(dashboard.router, prefix="/api/v1")
 app.include_router(records.router, prefix="/api/v1")
 app.include_router(library.router, prefix="/api/v1")
+app.include_router(graph.router, prefix="/api/v1")
