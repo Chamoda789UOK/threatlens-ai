@@ -20,11 +20,54 @@ export type Overview = {
   note: string;
 };
 
+export type SearchBody = {
+  query: string;
+  method: "keyword" | "semantic" | "hybrid";
+  top_k: number;
+  rerank: boolean;
+  filters: { source?: string; kind?: string; ransomware_use?: string };
+};
+
+export type SearchResult = {
+  external_id: string;
+  name: string;
+  kind: string;
+  source: string;
+  description: string;
+  url: string | null;
+  score: number;
+  score_type: string;
+  found_by: string[];
+  tactics: string[];
+  ransomware_use: string | null;
+};
+
+export type SearchResponse = {
+  query: string;
+  method: string;
+  rerank: boolean;
+  total: number;
+  latency_ms: number;
+  results: SearchResult[];
+};
+
 async function get<T>(path: string): Promise<T> {
   const response = await fetch(base + path, { cache: "no-store" });
   if (!response.ok) throw new Error("Request failed: " + response.status);
   return response.json() as Promise<T>;
 }
 
+async function post<T>(path: string, body: unknown): Promise<T> {
+  const response = await fetch(base + path, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+    cache: "no-store",
+  });
+  if (!response.ok) throw new Error("Request failed: " + response.status);
+  return response.json() as Promise<T>;
+}
+
 export const getHealth = () => get<Health>("/health");
 export const getOverview = () => get<Overview>("/dashboard/overview");
+export const search = (body: SearchBody) => post<SearchResponse>("/search", body);
