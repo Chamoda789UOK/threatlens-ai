@@ -13,7 +13,10 @@ class Settings(BaseSettings):
     postgres_port: int = 5432
     qdrant_url: str = "http://localhost:6333"
     qdrant_collection: str = "threat_chunks_bge_small"
-    allowed_origins: list[str] = ["http://localhost:3000"]
+    allowed_origins: list[str] = [
+        "http://localhost:4000",
+        "http://127.0.0.1:4000",
+    ]
 
     model_config = SettingsConfigDict(env_file=root / ".env", extra="ignore")
 
