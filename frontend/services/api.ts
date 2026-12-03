@@ -1,5 +1,14 @@
 const base = process.env.NEXT_PUBLIC_API_URL ?? "http://127.0.0.1:8000/api/v1";
 
+export class ApiError extends Error {
+  status: number;
+
+  constructor(status: number) {
+    super("Request failed: " + status);
+    this.status = status;
+  }
+}
+
 export type Health = {
   api: string;
   postgres: string;
@@ -51,9 +60,60 @@ export type SearchResponse = {
   results: SearchResult[];
 };
 
+export type RecordSummary = {
+  external_id: string | null;
+  name: string;
+  kind: string;
+  source: string;
+  description: string;
+  url: string | null;
+  tactics: string[];
+};
+
+export type RecordList = {
+  total: number;
+  page: number;
+  page_size: number;
+  items: RecordSummary[];
+};
+
+export type RelatedRecord = {
+  external_id: string | null;
+  name: string;
+  kind: string;
+  relation_type: string;
+  direction: "outgoing" | "incoming";
+  evidence: string;
+};
+
+export type RecordDetail = {
+  external_id: string | null;
+  name: string;
+  kind: string;
+  source: string;
+  description: string;
+  url: string | null;
+  tactics: string[];
+  platforms: string[];
+  aliases: string[];
+  extra: Record<string, unknown>;
+  source_modified: string | null;
+  related_total: number;
+  related: RelatedRecord[];
+};
+
+export type RecordQuery = {
+  kind?: string;
+  source?: string;
+  tactic?: string;
+  q?: string;
+  page?: number;
+  page_size?: number;
+};
+
 async function get<T>(path: string): Promise<T> {
   const response = await fetch(base + path, { cache: "no-store" });
-  if (!response.ok) throw new Error("Request failed: " + response.status);
+  if (!response.ok) throw new ApiError(response.status);
   return response.json() as Promise<T>;
 }
 
@@ -64,10 +124,21 @@ async function post<T>(path: string, body: unknown): Promise<T> {
     body: JSON.stringify(body),
     cache: "no-store",
   });
-  if (!response.ok) throw new Error("Request failed: " + response.status);
+  if (!response.ok) throw new ApiError(response.status);
   return response.json() as Promise<T>;
 }
 
 export const getHealth = () => get<Health>("/health");
 export const getOverview = () => get<Overview>("/dashboard/overview");
 export const search = (body: SearchBody) => post<SearchResponse>("/search", body);
+
+export function listRecords(query: RecordQuery) {
+  const params = new URLSearchParams();
+  for (const [key, value] of Object.entries(query)) {
+    if (value !== undefined && value !== "") params.set(key, String(value));
+  }
+  return get<RecordList>("/records?" + params.toString());
+}
+
+export const getRecord = (id: string, relatedLimit = 10) =>
+  get<RecordDetail>(`/records/${encodeURIComponent(id)}?related_limit=${relatedLimit}`);
