@@ -2,7 +2,8 @@
 
 import { ExternalLink, Loader2, Search, ShieldAlert, Sparkles } from "lucide-react";
 import { motion } from "motion/react";
-import { useRef, useState, type FormEvent } from "react";
+import { useSearchParams } from "next/navigation";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import Panel from "@/components/panel";
 import { search, type SearchBody, type SearchResponse, type SearchResult } from "@/services/api";
 
@@ -138,7 +139,23 @@ export default function SearchView() {
   const [error, setError] = useState<string | null>(null);
   const latest = useRef(0);
 
-  async function run(text: string) {
+  const params = useSearchParams();
+  const paramsKey = params.toString();
+
+  useEffect(() => {
+    const q = params.get("q");
+    if (!q) return;
+    const m = params.get("method");
+    const chosen: SearchBody["method"] = m === "keyword" || m === "semantic" ? m : "hybrid";
+    const useRerank = params.get("rerank") === "1";
+    setQuery(q);
+    setMethod(chosen);
+    setRerank(useRerank);
+    run(q, { method: chosen, rerank: useRerank });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [paramsKey]);
+
+  async function run(text: string, over?: { method?: SearchBody["method"]; rerank?: boolean }) {
     const clean = text.trim();
     if (clean.length < 2) {
       setError("Type at least 2 characters.");
@@ -154,7 +171,13 @@ export default function SearchView() {
     if (source === "cisa_kev" && ransomware) filters.ransomware_use = ransomware;
 
     try {
-      const data = await search({ query: clean, method, top_k: topK, rerank, filters });
+      const data = await search({
+        query: clean,
+        method: over?.method ?? method,
+        top_k: topK,
+        rerank: over?.rerank ?? rerank,
+        filters,
+      });
       if (id === latest.current) setResponse(data);
     } catch {
       if (id === latest.current) setError("The search failed. Check that the API server is running.");
@@ -168,7 +191,7 @@ export default function SearchView() {
     run(query);
   }
 
-  function useExample(text: string) {
+  function pickExample(text: string) {
     setQuery(text);
     run(text);
   }
@@ -278,7 +301,7 @@ export default function SearchView() {
           <button
             key={text}
             type="button"
-            onClick={() => useExample(text)}
+            onClick={() => pickExample(text)}
             className="rounded-full border border-line px-3 py-1 text-xs text-dim transition hover:border-electric/50 hover:text-fg"
           >
             {text}

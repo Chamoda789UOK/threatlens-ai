@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import Panel from "@/components/panel";
 import { kindLabels, safeUrl } from "@/lib/shared";
 import { ApiError, getRecord, type RecordDetail, type RelatedRecord } from "@/services/api";
+import SaveButton from "@/components/save-button";
 
 const relationText: Record<string, [string, string]> = {
   uses: ["Uses", "Used by"],
@@ -135,6 +136,7 @@ export default function RecordDetailView({ id }: { id: string }) {
           </p>
         </div>
         <div className="flex items-center gap-3 text-sm">
+          <SaveButton id={record.external_id ?? ""} />
           {record.related_total > 0 && (
             <Link
               href={"/knowledge-graph?center=" + encodeURIComponent(record.external_id ?? "")}

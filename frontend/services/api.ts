@@ -200,3 +200,33 @@ export type Analytics = {
 };
 
 export const getAnalytics = () => get<Analytics>("/analytics");
+
+export type HistoryItem = {
+  id: number;
+  query: string;
+  method: string;
+  rerank: boolean;
+  top_k: number;
+  filters: Record<string, string>;
+  result_count: number;
+  latency_ms: number;
+  created_at: string;
+};
+
+export type SavedItem = {
+  external_id: string | null;
+  name: string;
+  kind: string;
+  note: string;
+  saved_at: string;
+};
+
+export const getHistory = (limit = 30) => get<HistoryItem[]>("/search/history?limit=" + limit);
+export const getSaved = () => get<SavedItem[]>("/search/saved");
+export const saveRecord = (externalId: string, note: string) =>
+  post<SavedItem>("/search/saved", { external_id: externalId, note });
+
+export async function unsaveRecord(externalId: string) {
+  const response = await fetch(base + "/search/saved/" + encodeURIComponent(externalId), { method: "DELETE" });
+  if (!response.ok) throw new ApiError(response.status);
+}
