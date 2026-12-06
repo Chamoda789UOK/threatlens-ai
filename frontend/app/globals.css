@@ -46,3 +46,21 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
+.react-flow {
+  background: transparent !important;
+}
+
+.react-flow__controls-button {
+  background: #0f1a33;
+  border-bottom: 1px solid #1e2d4d;
+  color: #e6edf9;
+}
+
+.react-flow__controls-button:hover {
+  background: #1e2d4d;
+}
+
+.react-flow__controls-button svg {
+  fill: currentColor;
+}

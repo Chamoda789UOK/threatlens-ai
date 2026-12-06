@@ -142,3 +142,61 @@ export function listRecords(query: RecordQuery) {
 
 export const getRecord = (id: string, relatedLimit = 10) =>
   get<RecordDetail>(`/records/${encodeURIComponent(id)}?related_limit=${relatedLimit}`);
+
+export type GraphNodeData = {
+  id: string;
+  external_id: string | null;
+  label: string;
+  kind: string;
+  is_center: boolean;
+};
+
+export type GraphEdgeData = {
+  id: number;
+  source: string;
+  target: string;
+  relation_type: string;
+  origin: "documented" | "suggested";
+  evidence: string;
+};
+
+export type GraphData = {
+  center: string;
+  nodes: GraphNodeData[];
+  edges: GraphEdgeData[];
+  total_edges: number;
+  shown_edges: number;
+  note: string;
+};
+
+export function getGraph(center: string, relation: string, limit: number) {
+  const params = new URLSearchParams({ center, limit: String(limit) });
+  if (relation) params.set("relation", relation);
+  return get<GraphData>("/graph?" + params.toString());
+}
+
+export type MethodStat = {
+  method: string;
+  rerank: boolean;
+  searches: number;
+  avg_latency_ms: number;
+};
+
+export type EvalSet = {
+  name: string;
+  query_count: number;
+  results: Record<string, Record<string, number>>;
+};
+
+export type Analytics = {
+  search_activity: {
+    total_searches: number;
+    by_method: MethodStat[];
+    by_day: { day: string; searches: number }[];
+    top_queries: { query: string; searches: number }[];
+  };
+  evaluation: EvalSet[];
+  note: string;
+};
+
+export const getAnalytics = () => get<Analytics>("/analytics");
